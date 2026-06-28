@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite Interativo</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(#ffe96b,#ffb347);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+#tela{
+    width:350px;
+    height:650px;
+    background:white;
+    border-radius:30px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    margin-top:50px;
+    color:#ff6b00;
+}
+
+#instrucao{
+    text-align:center;
+    padding:0 20px;
+    color:#555;
+}
+
+#chave{
+    font-size:60px;
+    position:absolute;
+    left:40px;
+    bottom:80px;
+    cursor:grab;
+    user-select:none;
+}
+
+#fechadura{
+    font-size:70px;
+    position:absolute;
+    right:40px;
+    bottom:70px;
+}
+
+#convite{
+    display:none;
+    text-align:center;
+    padding:30px;
+    animation:aparecer 1s;
+}
+
+@keyframes aparecer{
+    from{opacity:0;transform:scale(.8);}
+    to{opacity:1;transform:scale(1);}
+}
+</style>
+
+</head>
+<body>
+
+<div id="tela">
+
+<div id="inicio">
+<h1>🔐 Convite Secreto</h1>
+<p id="instrucao">
+Arraste a chave até a fechadura para abrir o convite.
+</p>
+
+<div id="chave" draggable="true">🔑</div>
+<div id="fechadura">🔒</div>
+</div>
+
+<div id="convite">
+<h1>🎉 Miguel faz 5 anos!</h1>
+<p><strong>Data:</strong> 20 de Julho</p>
+<p><strong>Horário:</strong> 17h</p>
+<p><strong>Local:</strong> Espaço Kids</p>
+<p>Esperamos você para viver essa aventura!</p>
+🎂🎈🎁
+</div>
+
+</div>
+
+<script>
+const chave = document.getElementById('chave');
+const fechadura = document.getElementById('fechadura');
+
+chave.addEventListener('dragstart', function(e){
+    e.dataTransfer.setData('text','chave');
+});
+
+fechadura.addEventListener('dragover', function(e){
+    e.preventDefault();
+});
+
+fechadura.addEventListener('drop', function(e){
+    e.preventDefault();
+
+    document.getElementById('inicio').style.display='none';
+    document.getElementById('convite').style.display='block';
+});
+</script>
+
+</body>
+</html>
